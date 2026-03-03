@@ -22,7 +22,7 @@ class GuestNameTest extends TestCase
             ->component('Sessions/Join')
             ->where('session.joinCode', $session->join_code)
             ->where('session.title', $session->title)
-            ->where('session.sessionUrl', route('sessions.show', $session)));
+            ->where('session.continueUrl', route('sessions.join.continue', $session)));
     }
 
     public function test_it_accepts_a_valid_guest_display_name_and_allows_join_flow_to_continue(): void

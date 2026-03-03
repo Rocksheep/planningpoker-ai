@@ -58,4 +58,22 @@ class PrefillGuestNameFromCookieTest extends TestCase
         $response->assertRedirect(route('sessions.show', $session));
         $response->assertCookie('planning_poker_guest');
     }
+
+    public function test_it_allows_continuing_with_remembered_name_and_adds_participant(): void
+    {
+        $session = PokerSession::factory()->create();
+
+        $response = $this->withCookie('planning_poker_guest', json_encode([
+            'v' => 1,
+            'display_name' => 'Jamie',
+        ], JSON_THROW_ON_ERROR))->post(route('sessions.join.continue', $session));
+
+        $response->assertRedirect(route('sessions.show', $session));
+
+        $this->assertDatabaseHas('session_participants', [
+            'poker_session_id' => $session->id,
+            'display_name' => 'Jamie',
+            'is_host' => false,
+        ]);
+    }
 }
