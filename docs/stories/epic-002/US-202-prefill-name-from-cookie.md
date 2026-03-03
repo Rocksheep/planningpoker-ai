@@ -31,12 +31,20 @@ As a returning guest, I want my display name prefilled from cookie so that I can
 
 ## Status
 
-- todo
+- done
 
 ## Progress Notes
 
-- Not started.
+- 2026-03-03: Started implementation.
+- 2026-03-03: Added cookie-backed guest identity storage with versioned payload and safe parsing fallback.
+- 2026-03-03: Added join page prefill from remembered cookie value.
+- 2026-03-03: Added feature tests for valid cookie prefill, missing cookie fallback, malformed cookie fallback, and cookie persistence on submit.
+- 2026-03-03: Updated join UX to skip the name form when a remembered name exists, with an option to use a different name.
 
 ## Links
 
 - Epic: `docs/epics/EPIC-002-guest-identity-and-cookie-memory.md`
+- Controller: `app/Http/Controllers/PokerSessionController.php`
+- Service: `app/Services/GuestIdentityStore.php`
+- Page: `resources/js/pages/Sessions/Join.vue`
+- Tests: `tests/Feature/PokerSession/PrefillGuestNameFromCookieTest.php`

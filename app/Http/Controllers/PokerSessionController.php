@@ -8,6 +8,7 @@ use App\Models\PokerSession;
 use App\Services\GuestIdentityStore;
 use App\Services\PokerSessionCreator;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -43,12 +44,14 @@ class PokerSessionController extends Controller
         ]);
     }
 
-    public function createGuestJoin(PokerSession $pokerSession): Response
+    public function createGuestJoin(PokerSession $pokerSession, GuestIdentityStore $identityStore, Request $request): Response
     {
         return Inertia::render('Sessions/Join', [
             'session' => [
                 'title' => $pokerSession->title,
                 'joinCode' => $pokerSession->join_code,
+                'sessionUrl' => route('sessions.show', $pokerSession),
+                'rememberedDisplayName' => $identityStore->rememberedDisplayName($request),
             ],
         ]);
     }
@@ -58,7 +61,7 @@ class PokerSessionController extends Controller
         PokerSession $pokerSession,
         GuestIdentityStore $identityStore,
     ): RedirectResponse {
-        $identityStore->rememberDisplayName($request->session(), $request->string('display_name')->value());
+        $identityStore->rememberDisplayName($request->string('display_name')->value());
 
         return to_route('sessions.show', $pokerSession);
     }
