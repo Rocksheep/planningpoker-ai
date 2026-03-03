@@ -14,7 +14,7 @@ Ship an MVP flow where a host can create and manage a session, and guests can jo
 | Story  | Title                             | Points | Status | Notes                     |
 | ------ | --------------------------------- | -----: | ------ | ------------------------- |
 | US-101 | Create Session                    |      5 | done   | Core backend foundation   |
-| US-201 | Enter Guest Name                  |      2 | todo   | Identity entry gate       |
+| US-201 | Enter Guest Name                  |      2 | done   | Identity entry gate       |
 | US-202 | Prefill Name from Cookie          |      2 | todo   | Fast rejoin UX            |
 | US-102 | Join Session by Link or Code      |      5 | todo   | Join flow mainline        |
 | US-204 | Handle Duplicate Names in Session |      3 | todo   | Session-level uniqueness  |
@@ -65,3 +65,4 @@ Total planned points: 30
 ## Latest Update
 
 - 2026-03-03: Completed US-101 with tests passing.
+- 2026-03-03: Completed US-201 with tests passing.

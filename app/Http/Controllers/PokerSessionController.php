@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreGuestNameRequest;
 use App\Http\Requests\StorePokerSessionRequest;
 use App\Models\PokerSession;
+use App\Services\GuestIdentityStore;
 use App\Services\PokerSessionCreator;
 use Illuminate\Http\RedirectResponse;
 use Inertia\Inertia;
@@ -35,9 +37,29 @@ class PokerSessionController extends Controller
                 'title' => $pokerSession->title,
                 'joinCode' => $pokerSession->join_code,
                 'status' => $pokerSession->status,
-                'joinLink' => route('sessions.show', $pokerSession),
+                'joinLink' => route('sessions.join.create', $pokerSession),
                 'hostName' => $hostName,
             ],
         ]);
+    }
+
+    public function createGuestJoin(PokerSession $pokerSession): Response
+    {
+        return Inertia::render('Sessions/Join', [
+            'session' => [
+                'title' => $pokerSession->title,
+                'joinCode' => $pokerSession->join_code,
+            ],
+        ]);
+    }
+
+    public function storeGuestJoin(
+        StoreGuestNameRequest $request,
+        PokerSession $pokerSession,
+        GuestIdentityStore $identityStore,
+    ): RedirectResponse {
+        $identityStore->rememberDisplayName($request->session(), $request->string('display_name')->value());
+
+        return to_route('sessions.show', $pokerSession);
     }
 }
