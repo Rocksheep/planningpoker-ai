@@ -35,12 +35,22 @@ As a participant, I want to join an existing session via link or code so that I 
 
 ## Status
 
-- todo
+- done
 
 ## Progress Notes
 
-- Not started.
+- 2026-03-03: Started implementation.
+- 2026-03-03: Added join-by-code route and validation on the home page.
+- 2026-03-03: Added closed-session checks for join-by-code and join-via-link flows with clear user-facing errors.
+- 2026-03-03: Added participant creation when guests join by submitted name or remembered cookie name.
+- 2026-03-03: Added feature tests for join by code, invalid code, closed sessions, and join via link.
 
 ## Links
 
 - Epic: `docs/epics/EPIC-001-session-lifecycle.md`
+- Routes: `routes/web.php`
+- Controller: `app/Http/Controllers/PokerSessionController.php`
+- Request: `app/Http/Requests/StoreJoinCodeRequest.php`
+- Service: `app/Services/PokerSessionJoiner.php`
+- Pages: `resources/js/pages/Sessions/Create.vue`, `resources/js/pages/Sessions/Join.vue`
+- Tests: `tests/Feature/PokerSession/JoinSessionTest.php`

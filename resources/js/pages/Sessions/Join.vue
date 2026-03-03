@@ -5,7 +5,7 @@ import { ref } from 'vue';
 type SessionJoinView = {
     title: string;
     joinCode: string;
-    sessionUrl: string;
+    continueUrl: string;
     rememberedDisplayName: string | null;
 };
 
@@ -18,6 +18,7 @@ const form = useForm({
 });
 
 const shouldShowNameForm = ref(props.session.rememberedDisplayName === null);
+const continueForm = useForm({});
 
 const submit = (): void => {
     form.post(`/sessions/${props.session.joinCode}/join`);
@@ -25,6 +26,10 @@ const submit = (): void => {
 
 const useDifferentName = (): void => {
     shouldShowNameForm.value = true;
+};
+
+const continueAsRemembered = (): void => {
+    continueForm.post(props.session.continueUrl);
 };
 </script>
 
@@ -60,12 +65,18 @@ const useDifferentName = (): void => {
                 v-if="!shouldShowNameForm"
                 class="mt-8 space-y-3 rounded-xl border border-cyan-200 bg-cyan-50 p-4"
             >
-                <Link
-                    :href="session.sessionUrl"
+                <button
+                    type="button"
+                    :disabled="continueForm.processing"
                     class="inline-flex w-full items-center justify-center rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800"
+                    @click="continueAsRemembered"
                 >
-                    Continue as {{ session.rememberedDisplayName }}
-                </Link>
+                    {{
+                        continueForm.processing
+                            ? 'Joining session...'
+                            : `Continue as ${session.rememberedDisplayName}`
+                    }}
+                </button>
 
                 <button
                     type="button"
