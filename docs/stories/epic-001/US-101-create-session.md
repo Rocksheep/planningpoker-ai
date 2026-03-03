@@ -33,12 +33,22 @@ As a facilitator, I want to create a planning poker session with a title so that
 
 ## Status
 
-- todo
+- done
 
 ## Progress Notes
 
-- Not started.
+- 2026-03-03: Started implementation.
+- 2026-03-03: Added session creation endpoint, host assignment, join code generation, and room page.
+- 2026-03-03: Added feature tests for happy path, title validation, and join-code collision handling.
+- 2026-03-03: Verified with targeted PHPUnit tests and formatted PHP files with Pint.
 
 ## Links
 
 - Epic: `docs/epics/EPIC-001-session-lifecycle.md`
+- Routes: `routes/web.php`
+- Controller: `app/Http/Controllers/PokerSessionController.php`
+- Request: `app/Http/Requests/StorePokerSessionRequest.php`
+- Models: `app/Models/PokerSession.php`, `app/Models/SessionParticipant.php`
+- Migrations: `database/migrations/2026_03_03_193409_create_poker_sessions_table.php`, `database/migrations/2026_03_03_193409_create_session_participants_table.php`
+- Pages: `resources/js/pages/Sessions/Create.vue`, `resources/js/pages/Sessions/Show.vue`
+- Tests: `tests/Feature/PokerSession/CreateSessionTest.php`
