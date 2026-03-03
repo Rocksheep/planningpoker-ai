@@ -21,7 +21,8 @@ class GuestNameTest extends TestCase
         $response->assertInertia(fn (AssertableInertia $page) => $page
             ->component('Sessions/Join')
             ->where('session.joinCode', $session->join_code)
-            ->where('session.title', $session->title));
+            ->where('session.title', $session->title)
+            ->where('session.sessionUrl', route('sessions.show', $session)));
     }
 
     public function test_it_accepts_a_valid_guest_display_name_and_allows_join_flow_to_continue(): void
@@ -33,7 +34,7 @@ class GuestNameTest extends TestCase
         ]);
 
         $response->assertRedirect(route('sessions.show', $session));
-        $this->assertSame('Jamie', session('guest.display_name'));
+        $response->assertCookie('planning_poker_guest');
     }
 
     public function test_it_rejects_an_empty_display_name(): void
