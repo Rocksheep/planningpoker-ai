@@ -51,7 +51,9 @@ class PokerSessionController extends Controller
                 'title' => $pokerSession->title,
                 'joinCode' => $pokerSession->join_code,
                 'sessionUrl' => route('sessions.show', $pokerSession),
-                'rememberedDisplayName' => $identityStore->rememberedDisplayName($request),
+                'rememberedDisplayName' => $identityStore->rememberedDisplayNameFromCookie(
+                    $request->cookie('planning_poker_guest')
+                ),
             ],
         ]);
     }

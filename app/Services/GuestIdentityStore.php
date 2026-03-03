@@ -3,7 +3,6 @@
 namespace App\Services;
 
 use Illuminate\Contracts\Cookie\QueueingFactory;
-use Illuminate\Http\Request;
 
 class GuestIdentityStore
 {
@@ -29,10 +28,8 @@ class GuestIdentityStore
         ));
     }
 
-    public function rememberedDisplayName(Request $request): ?string
+    public function rememberedDisplayNameFromCookie(mixed $rawCookie): ?string
     {
-        $rawCookie = $request->cookie(self::COOKIE_NAME);
-
         if (! is_string($rawCookie) || $rawCookie === '') {
             return null;
         }
